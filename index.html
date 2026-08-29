@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deluxe Properties | Ultra-Luxury Real Estate Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for 3D Interactive Architecture -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Font Awesome for sleek editorial icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration for customized quiet luxury palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            DEFAULT: '#0D0D0D',
+                            light: '#161616',
+                            lighter: '#222222',
+                            border: 'rgba(255,255,255,0.08)'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A880',
+                            light: '#E5D5C0',
+                            dark: '#9E825B',
+                            subtle: 'rgba(197, 168, 128, 0.15)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        luxury: '0.15em',
+                        super: '0.25em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A880;
+            border-radius: 3px;
+        }
+        
+        /* Custom styles for editorial aesthetics */
+        .glass-panel {
+            background: rgba(22, 22, 22, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.1);
+        }
+
+        /* Hero Text Animation Helper */
+        @keyframes subtleUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-subtle {
+            animation: subtleUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-white font-sans overflow-x-hidden">
+
+    <!-- Top Micro-Bar for High-Net-Worth Concierge Desk -->
+    <div class="w-full bg-charcoal border-b border-charcoal-border py-2 px-6 lg:px-16 flex justify-between items-center text-[10px] uppercase tracking-super text-gray-400 z-50 relative">
+        <div class="flex items-center gap-6">
+            <span><i class="fa-solid fa-location-dot mr-2 text-gold"></i>Bole Atlas Platinum Plaza, 6th Floor</span>
+            <span class="hidden md:inline"><i class="fa-solid fa-clock mr-2 text-gold"></i>Private Tours 24/7</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <a href="tel:0948777771" class="hover:text-gold transition-colors duration-300">0948777771</a>
+            <span class="text-charcoal-border">|</span>
+            <a href="tel:0948777772" class="hover:text-gold transition-colors duration-300 font-medium">0948777772</a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="w-full py-6 px-6 lg:px-16 flex justify-between items-center border-b border-charcoal-border sticky top-0 bg-charcoal/90 backdrop-blur-md z-40 transition-all duration-300">
+        <div class="flex flex-col">
+            <span class="font-serif text-2xl lg:text-3xl tracking-widest uppercase font-medium">DELUXE</span>
+            <span class="text-[9px] tracking-super text-gold font-light uppercase mt-[-4px]">PROPERTIES</span>
+        </div>
+
+        <!-- Desktop Navigation Items -->
+        <nav class="hidden lg:flex items-center gap-10 text-xs uppercase tracking-luxury text-gray-300">
+            <a href="#hero" class="hover:text-gold transition-all duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">Home</a>
+            <a href="#portfolio" class="hover:text-gold transition-all duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">Curated Portfolio</a>
+            <a href="#lifestyle" class="hover:text-gold transition-all duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">Lifestyles</a>
+            <a href="#concierge" class="hover:text-gold transition-all duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">AI Advisor</a>
+            <a href="#firm" class="hover:text-gold transition-all duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300">The Firm</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-6">
+            <button onclick="toggleConcierge()" class="hidden md:flex items-center gap-2 border border-gold px-5 py-2.5 rounded-none text-[10px] tracking-super uppercase text-gold hover:bg-gold hover:text-charcoal transition-all duration-500 font-medium">
+                <span class="relative flex h-1.5 w-1.5 mr-1">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-gold"></span>
+                </span>
+                AI Concierge
+            </button>
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-white hover:text-gold transition-colors duration-300">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="fixed inset-0 bg-charcoal z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col p-8 justify-between lg:hidden">
+        <div>
+            <div class="flex justify-between items-center mb-16">
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl tracking-widest uppercase font-medium">DELUXE</span>
+                    <span class="text-[9px] tracking-super text-gold font-light uppercase mt-[-4px]">PROPERTIES</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="text-white hover:text-gold transition-colors duration-300">
+                    <i class="fa-solid fa-times text-2xl"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-8 text-lg font-serif tracking-widest text-gray-300">
+                <a href="#hero" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">01. Home</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">02. Curated Portfolio</a>
+                <a href="#lifestyle" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">03. Local Enclaves</a>
+                <a href="#concierge" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">04. AI Concierge Desk</a>
+                <a href="#firm" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">05. The Firm</a>
+            </nav>
+        </div>
+        <div class="border-t border-charcoal-border pt-8">
+            <span class="text-xs uppercase tracking-super text-gold block mb-4">Immediate VIP Assistance</span>
+            <div class="flex flex-col gap-2 font-light text-sm text-gray-400">
+                <a href="tel:0948777771"><i class="fa-solid fa-phone mr-3 text-gold"></i>0948777771</a>
+                <a href="tel:0948777772"><i class="fa-solid fa-phone mr-3 text-gold"></i>0948777772</a>
+                <p class="mt-4"><i class="fa-solid fa-map-location-dot mr-3 text-gold"></i>Bole Atlas Platinum Plaza, 6th floor</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION with Immersive Interactive 3D Architectural Villa Canvas -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden py-12 px-6 lg:px-16">
+        
+        <!-- ThreeJS Interactive WebGL Container -->
+        <div class="absolute inset-0 z-0">
+            <div id="threejs-canvas-container" class="w-full h-full opacity-60 md:opacity-85 transition-opacity duration-1000"></div>
+            <!-- Quiet subtle gradient vignette overlays to guarantee high-end readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-charcoal/80 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-transparent to-charcoal/80 pointer-events-none"></div>
+        </div>
+
+        <!-- Hero Content Overlay -->
+        <div class="container mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pointer-events-none">
+            
+            <!-- Left Side Editorial Brand Pitch -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-6 select-none pointer-events-auto">
+                <div class="inline-flex items-center gap-3 bg-charcoal-light/60 border border-charcoal-border px-4 py-2 backdrop-blur-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-[10px] tracking-super uppercase text-gold font-light">BESPOKE REAL ESTATE PORTFOLIO</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-light tracking-wide leading-tight text-white animate-subtle" style="animation-delay: 0.2s">
+                    Quiet Luxury, <br>
+                    <span class="italic text-gold font-light">Exquisite Living.</span>
+                </h1>
+                
+                <p class="max-w-xl text-gray-300 font-light text-sm sm:text-base leading-relaxed tracking-wide animate-subtle" style="animation-delay: 0.4s">
+                    Delivering the pinnacle of bespoke living spaces. Discover off-market estates and diplomatic masterpieces crafted for discerning collectors of fine architecture in Bole and exclusive metropolitan districts.
+                </p>
+
+                <!-- Search Input with Intelligent Prompt -->
+                <div class="w-full max-w-lg mt-4 animate-subtle" style="animation-delay: 0.6s">
+                    <form onsubmit="submitQuickSearch(event)" class="flex flex-col sm:flex-row items-center bg-charcoal-light/95 border border-charcoal-border p-2 focus-within:border-gold transition-colors duration-500 shadow-2xl">
+                        <div class="flex-1 flex items-center w-full px-3 py-2">
+                            <i class="fa-solid fa-magnifying-glass text-gold mr-3 text-sm"></i>
+                            <input id="heroSearchInput" type="text" placeholder="Explore by lifestyle (e.g. Enclave, Penthouse, Pool)..." 
+                                class="bg-transparent text-white placeholder-gray-500 text-xs tracking-wide focus:outline-none w-full font-light">
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto bg-gold hover:bg-gold-dark text-charcoal text-[11px] tracking-super uppercase font-semibold px-6 py-3 transition-all duration-300">
+                            Search
+                        </button>
+                    </form>
+                    <p class="text-[10px] text-gray-500 mt-2 font-light tracking-widest italic">
+                        Try typing "Diplomatic Enclave" or "Penthouse in Atlas"
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side Interactive Luxury Spec Overlay card -->
+            <div class="lg:col-span-5 flex flex-col justify-end items-end h-full mt-8 lg:mt-0 pointer-events-auto">
+                <div class="glass-panel p-6 lg:p-8 w-full max-w-sm flex flex-col gap-6 relative animate-subtle gold-border-glow" style="animation-delay: 0.8s">
+                    <div class="absolute top-0 right-12 transform -translate-y-1/2 bg-gold text-charcoal text-[9px] font-bold tracking-super px-3 py-1 uppercase">
+                        Active Masterpiece
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[9px] tracking-super text-gold uppercase font-semibold">Featured Estate</span>
+                        <h3 class="font-serif text-2xl tracking-wide">The Atlas Crown Residence</h3>
+                        <p class="text-[11px] text-gray-400 font-light italic">Bole Atlas Skyline Vista</p>
+                    </div>
+                    <hr class="border-charcoal-border">
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-gray-500 tracking-wider uppercase">Volume</span>
+                            <span class="font-serif text-base text-white mt-1">740 m²</span>
+                        </div>
+                        <div class="flex flex-col border-x border-charcoal-border">
+                            <span class="text-[9px] text-gray-500 tracking-wider uppercase">Bedrooms</span>
+                            <span class="font-serif text-base text-white mt-1">5 Suites</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-gray-500 tracking-wider uppercase">Status</span>
+                            <span class="font-serif text-sm text-gold mt-1 uppercase tracking-wider font-semibold">Exclusive</span>
+                        </div>
+                    </div>
+                    <button onclick="openPropertyQuickView('atlas-crown')" class="w-full bg-transparent border border-charcoal-border hover:border-gold py-3 text-[10px] tracking-super uppercase transition-all duration-500">
+                        View Editorial Tour <i class="fa-solid fa-arrow-right ml-2 text-gold"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Camera controls guide inside Canvas -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex items-center gap-3 text-[9px] tracking-super text-gray-400 pointer-events-none select-none">
+            <span class="w-4 h-[1px] bg-gray-600"></span>
+            <span class="uppercase">Drag to orbit architectural layout</span>
+            <span class="w-4 h-[1px] bg-gray-600"></span>
+        </div>
+    </section>
+
+    <!-- CURATED PORTFOLIO GALLERY -->
+    <section id="portfolio" class="py-24 px-6 lg:px-16 border-t border-charcoal-border relative">
+        <div class="container mx-auto">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
+                <div>
+                    <span class="text-xs tracking-super text-gold uppercase font-light block mb-2">— PRIVATE OFF-MARKET PORTFOLIO</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-wide font-light">Curated Masterpieces</h2>
+                </div>
+                <p class="max-w-md text-gray-400 font-light text-xs lg:text-sm leading-relaxed tracking-wide">
+                    Presenting our elite properties, representing the quiet luxury paradigm inspired by global milestones. Inspired by the architectural lines of <span class="italic text-gold">image_48c76e.jpg</span>, <span class="italic text-gold">image_48c7cb.jpg</span>, and <span class="italic text-gold">image_48c806.jpg</span>.
+                </p>
+            </div>
+
+            <!-- Portfolio Interactive Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Listing 1 (Inspired by Hellenium image_48c7e6.jpg stone elegance) -->
+                <div class="group flex flex-col bg-charcoal-light/40 border border-charcoal-border overflow-hidden transition-all duration-500 hover:border-gold/30">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-charcoal-lighter">
+                        <!-- Simulated interactive luxury image rendering with high quality styling fallback -->
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                             style="background-image: url('image_48c76e.jpg'), url('https://placehold.co/800x600/161616/C5A880?text=Premium+Minimalist+Stone+Residence');">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-60"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal/80 border border-charcoal-border px-3 py-1.5 text-[8px] tracking-super uppercase text-gold font-light">Stone Architecture</span>
+                    </div>
+                    <div class="p-6 lg:p-8 flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-serif text-xl tracking-wide group-hover:text-gold transition-colors duration-300">The Hellenic Enclave</h3>
+                                <p class="text-[11px] text-gray-400 font-light italic mt-1">Bole Diplomatic Sanctuary</p>
+                            </div>
+                            <span class="text-xs text-gold uppercase tracking-widest font-semibold">POR</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Featuring stunning natural limestone treatments and calm structures reminiscent of European high-luxury. Uncropped large-format view available upon credential check.
+                        </p>
+                        <div class="border-t border-charcoal-border/50 pt-4 flex justify-between items-center text-[10px] tracking-super uppercase text-gray-500">
+                            <span><i class="fa-solid fa-expand mr-1 text-gold"></i> 680 m²</span>
+                            <span><i class="fa-solid fa-water-ladder mr-1 text-gold"></i> Infinity Pool</span>
+                            <button onclick="requestViewing('The Hellenic Enclave')" class="text-gold hover:text-white transition-colors duration-300">Request Tour <i class="fa-solid fa-chevron-right ml-1 text-[8px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 2 (Inspired by Altura image_48c7cb.jpg waterfront luxury) -->
+                <div class="group flex flex-col bg-charcoal-light/40 border border-charcoal-border overflow-hidden transition-all duration-500 hover:border-gold/30">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-charcoal-lighter">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                             style="background-image: url('image_48c7cb.jpg'), url('https://placehold.co/800x600/161616/C5A880?text=Altura+Luxury+Waterfront+Villa');">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-60"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal/80 border border-charcoal-border px-3 py-1.5 text-[8px] tracking-super uppercase text-gold font-light">Modern Pavilion</span>
+                    </div>
+                    <div class="p-6 lg:p-8 flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-serif text-xl tracking-wide group-hover:text-gold transition-colors duration-300">The Altura Vista Estate</h3>
+                                <p class="text-[11px] text-gray-400 font-light italic mt-1">Panoramic Elevation</p>
+                            </div>
+                            <span class="text-xs text-gold uppercase tracking-widest font-semibold">POR</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            A breathtaking luxury home concept designed with glass cantilevers and floating platforms. Highlighting premium materials and high symmetry.
+                        </p>
+                        <div class="border-t border-charcoal-border/50 pt-4 flex justify-between items-center text-[10px] tracking-super uppercase text-gray-500">
+                            <span><i class="fa-solid fa-expand mr-1 text-gold"></i> 820 m²</span>
+                            <span><i class="fa-solid fa-vault mr-1 text-gold"></i> Private Vault</span>
+                            <button onclick="requestViewing('The Altura Vista Estate')" class="text-gold hover:text-white transition-colors duration-300">Request Tour <i class="fa-solid fa-chevron-right ml-1 text-[8px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 3 (Inspired by image_48c806.jpg minimalist architecture) -->
+                <div class="group flex flex-col bg-charcoal-light/40 border border-charcoal-border overflow-hidden transition-all duration-500 hover:border-gold/30">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-charcoal-lighter">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105" 
+                             style="background-image: url('image_48c806.jpg'), url('https://placehold.co/800x600/161616/C5A880?text=Rent+HU+Minimalist+Glass+Structure');">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-60"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal/80 border border-charcoal-border px-3 py-1.5 text-[8px] tracking-super uppercase text-gold font-light">Editorial Geometric</span>
+                    </div>
+                    <div class="p-6 lg:p-8 flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-serif text-xl tracking-wide group-hover:text-gold transition-colors duration-300">The Geometric Pavilion</h3>
+                                <p class="text-[11px] text-gray-400 font-light italic mt-1">Bole Atlas Prime</p>
+                            </div>
+                            <span class="text-xs text-gold uppercase tracking-widest font-semibold">POR</span>
+                        </div>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed">
+                            Stunning high-concept geometry with striking glass facets that deliver unparalleled dynamic lighting shifts from dawn to golden dusk.
+                        </p>
+                        <div class="border-t border-charcoal-border/50 pt-4 flex justify-between items-center text-[10px] tracking-super uppercase text-gray-500">
+                            <span><i class="fa-solid fa-expand mr-1 text-gold"></i> 540 m²</span>
+                            <span><i class="fa-solid fa-shield-halved mr-1 text-gold"></i> Ultimate Security</span>
+                            <button onclick="requestViewing('The Geometric Pavilion')" class="text-gold hover:text-white transition-colors duration-300">Request Tour <i class="fa-solid fa-chevron-right ml-1 text-[8px]"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIFESTYLE & ENCLAVES SECTION -->
+    <section id="lifestyle" class="py-24 bg-charcoal-light relative">
+        <div class="container mx-auto px-6 lg:px-16">
+            
+            <div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs tracking-super text-gold uppercase font-light mb-2">HYPER-LOCAL PRIVATE SECTOR GUIDES</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-wide font-light mb-4">Elite Districts & Neighborhoods</h2>
+                <div class="w-12 h-[1px] bg-gold my-4"></div>
+                <p class="text-gray-400 font-light text-xs sm:text-sm leading-relaxed tracking-wide">
+                    Private guidelines tailored for diplomat residences and corporate directors seeking prime access to security, cultural hubs, and elite private infrastructure.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Enclave Card 1 -->
+                <div class="relative overflow-hidden group aspect-[3/4] border border-charcoal-border">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" 
+                         style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end gap-3 z-10">
+                        <span class="text-[9px] tracking-super text-gold uppercase font-bold">District 01</span>
+                        <h3 class="font-serif text-2xl text-white tracking-wide">Living in Bole</h3>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            The heartbeat of high-end business, elite culinary institutions, and luxurious penthouses looking over the rising capital city line.
+                        </p>
+                        <a href="javascript:void(0)" onclick="openEnclaveGuide('Bole')" class="text-[10px] tracking-super text-gold uppercase font-semibold flex items-center gap-1 hover:text-white transition-colors">
+                            Explore Guide <i class="fa-solid fa-arrow-right-long text-xs ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enclave Card 2 -->
+                <div class="relative overflow-hidden group aspect-[3/4] border border-charcoal-border">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" 
+                         style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end gap-3 z-10">
+                        <span class="text-[9px] tracking-super text-gold uppercase font-bold">District 02</span>
+                        <h3 class="font-serif text-2xl text-white tracking-wide">Diplomatic Enclaves</h3>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            High-security perimeters holding embassy villas and off-market residential campuses crafted under rigid standards of elite confidentiality.
+                        </p>
+                        <a href="javascript:void(0)" onclick="openEnclaveGuide('Diplomatic')" class="text-[10px] tracking-super text-gold uppercase font-semibold flex items-center gap-1 hover:text-white transition-colors">
+                            Explore Guide <i class="fa-solid fa-arrow-right-long text-xs ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enclave Card 3 -->
+                <div class="relative overflow-hidden group aspect-[3/4] border border-charcoal-border">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" 
+                         style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-end gap-3 z-10">
+                        <span class="text-[9px] tracking-super text-gold uppercase font-bold">District 03</span>
+                        <h3 class="font-serif text-2xl text-white tracking-wide">Atlas Skyline</h3>
+                        <p class="text-xs text-gray-300 font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            The peak of luxury, commanding absolute visual power above Bole Atlas. Close connection to private helicopter paths and global standard services.
+                        </p>
+                        <a href="javascript:void(0)" onclick="openEnclaveGuide('Atlas')" class="text-[10px] tracking-super text-gold uppercase font-semibold flex items-center gap-1 hover:text-white transition-colors">
+                            Explore Guide <i class="fa-solid fa-arrow-right-long text-xs ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI CONCIERGE INTEGRATED HUB -->
+    <section id="concierge" class="py-24 px-6 lg:px-16 border-t border-charcoal-border relative overflow-hidden">
+        
+        <!-- Background Ambient Elements -->
+        <div class="absolute top-1/2 left-1/4 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="container mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            <!-- Context and Pitch Details -->
+            <div class="lg:col-span-5 flex flex-col gap-6 select-none">
+                <span class="text-xs tracking-super text-gold uppercase font-light">— HIGH-END CONCIERGE SERVICE</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-wide font-light">Digital Concierge desk</h2>
+                <div class="w-12 h-[1px] bg-gold"></div>
+                
+                <p class="text-gray-300 font-light text-xs sm:text-sm leading-relaxed tracking-wide">
+                    Deluxe Properties represents an absolute commitment to discreet luxury. Our custom conversational concierge is trained to respond 24/7, answering high-resolution asset spec parameters, planning private limousine collections, and validating private credentials before off-market viewing.
+                </p>
+
+                <div class="flex flex-col gap-4 mt-4 font-light text-xs text-gray-400">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved text-gold text-lg"></i>
+                        <span>Discretion Guaranteed: End-to-End Cryptographic NDA Scheduling</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-signature text-gold text-lg"></i>
+                        <span>Integrated directly with advisors at Bole Atlas Platinum Plaza</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-qualified Chat Screen Simulation Component -->
+            <div class="lg:col-span-7">
+                <div class="glass-panel w-full max-w-xl mx-auto flex flex-col h-[520px] shadow-2xl relative overflow-hidden border border-charcoal-border">
+                    
+                    <!-- Chat Header -->
+                    <div class="bg-charcoal-light border-b border-charcoal-border p-4 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+                            </span>
+                            <div>
+                                <h4 class="text-xs font-serif uppercase tracking-wider text-white">Deluxe Personal Advisor</h4>
+                                <p class="text-[9px] text-gray-400 uppercase tracking-widest font-light">Secure 24/7 Channel</p>
+                            </div>
+                        </div>
+                        <span class="text-[9px] bg-gold/10 text-gold border border-gold/20 px-2 py-1 uppercase tracking-widest">Pre-qualify Active</span>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div id="chat-messages-container" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4 text-xs font-light tracking-wide">
+                        
+                        <!-- System Welcome -->
+                        <div class="bg-charcoal-lighter/80 border border-charcoal-border p-3 text-center text-[10px] text-gray-400 tracking-wider">
+                            <i class="fa-solid fa-lock mr-2 text-gold"></i> This secure private channel connects directly with our concierge desk at Bole Atlas.
+                        </div>
+
+                        <!-- Chatbot message -->
+                        <div class="flex gap-3 items-start max-w-[85%] self-start">
+                            <div class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center text-gold border border-gold/30 text-[10px]">DP</div>
+                            <div class="bg-charcoal-lighter p-3.5 border border-charcoal-border text-gray-300 leading-relaxed rounded-none">
+                                Welcome to Deluxe Properties. I am your premium AI Concierge, capable of answering property specifications or scheduling an exclusive viewing at our **Platinum Plaza 6th Floor office**. 
+                                <br><br>
+                                How can I assist you with our portfolio today? You may also click on one of the VIP requests below:
+                                <div class="flex flex-wrap gap-2 mt-4">
+                                    <button onclick="sendQuickMessage('I want to schedule a VIP private tour of Atlas Crown Residence')" class="bg-charcoal/80 hover:bg-gold/15 border border-charcoal-border hover:border-gold px-2.5 py-1.5 text-[9px] tracking-wider text-gold uppercase transition-all duration-300">Book Private Tour</button>
+                                    <button onclick="sendQuickMessage('Tell me about listings that are suitable for Diplomatic Enclave')" class="bg-charcoal/80 hover:bg-gold/15 border border-charcoal-border hover:border-gold px-2.5 py-1.5 text-[9px] tracking-wider text-gold uppercase transition-all duration-300">Diplomatic Listings</button>
+                                    <button onclick="sendQuickMessage('How can I contact the office at Platinum Plaza?')" class="bg-charcoal/80 hover:bg-gold/15 border border-charcoal-border hover:border-gold px-2.5 py-1.5 text-[9px] tracking-wider text-gold uppercase transition-all duration-300">Office Location</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="p-4 bg-charcoal-light border-t border-charcoal-border flex items-center gap-3">
+                        <input id="chat-user-input" type="text" placeholder="Inquire about layouts, viewings or services..." 
+                               onkeydown="handleChatSubmit(event)"
+                               class="flex-1 bg-charcoal text-white placeholder-gray-500 text-xs px-4 py-3 border border-charcoal-border focus:border-gold focus:outline-none rounded-none font-light">
+                        <button onclick="sendUserMessage()" class="bg-gold hover:bg-gold-dark text-charcoal px-5 py-3 transition-colors duration-300 flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THE FIRM (ABOUT US) SECTION -->
+    <section id="firm" class="py-24 px-6 lg:px-16 bg-charcoal-lighter border-t border-charcoal-border relative">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Column Editorial Visual Layout -->
+                <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+                    <div class="col-span-8 overflow-hidden aspect-[4/5] border border-charcoal-border relative group">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" 
+                             style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="absolute inset-0 bg-charcoal/20"></div>
+                    </div>
+                    <div class="col-span-4 flex flex-col justify-between py-4">
+                        <div class="border-l border-gold pl-4">
+                            <h4 class="font-serif text-3xl font-light text-white">09</h4>
+                            <p class="text-[9px] tracking-super uppercase text-gray-400 mt-1">Exclusive Off-market deals this quarter</p>
+                        </div>
+                        <div class="border-l border-gold pl-4 mt-6">
+                            <h4 class="font-serif text-3xl font-light text-white">24/7</h4>
+                            <p class="text-[9px] tracking-super uppercase text-gray-400 mt-1">Dedicated Client Concierge Desk</p>
+                        </div>
+                        <div class="border-l border-gold pl-4 mt-6">
+                            <h4 class="font-serif text-3xl font-light text-gold font-semibold">Gold</h4>
+                            <p class="text-[9px] tracking-super uppercase text-gray-400 mt-1">Standard Architectural Curation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column Story & Track Record Details -->
+                <div class="lg:col-span-6 flex flex-col gap-6">
+                    <span class="text-xs tracking-super text-gold uppercase font-light">— IMMEDIATE TRUST AND PRESTIGE</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-wide font-light">Discretion & Mastery</h2>
+                    <div class="w-12 h-[1px] bg-gold"></div>
+                    
+                    <p class="text-gray-300 font-light text-xs sm:text-sm leading-relaxed tracking-wide">
+                        Founded on principles of absolute elite discretion, Deluxe Properties caters exclusively to sovereign wealth collectors, diplomatic mission directors, and high-growth technology executives. Every real estate investment represents not merely shelter, but the physical manifestation of legacy wealth.
+                    </p>
+
+                    <blockquote class="border-l border-gold pl-6 py-2 italic font-serif text-gray-400 text-sm">
+                        "Quiet luxury is the intentional omission of clutter to emphasize pure structural value and architectural prestige."
+                    </blockquote>
+
+                    <!-- Physical Office Credentials Details -->
+                    <div class="bg-charcoal/50 border border-charcoal-border p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
+                        <div>
+                            <span class="text-[9px] tracking-super text-gold uppercase block mb-1">Our Central Headquarters</span>
+                            <h4 class="font-serif text-lg tracking-wide text-white">Platinum Plaza, Bole Atlas</h4>
+                            <p class="text-xs text-gray-400 font-light mt-1">6th Floor High-End Client Wing</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="bg-transparent hover:bg-gold hover:text-charcoal border border-gold/40 text-gold text-[10px] tracking-super uppercase px-5 py-3 transition-all duration-300 font-semibold text-center w-full sm:w-auto">
+                            Get VIP Directions <i class="fa-solid fa-map-location-dot ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BLOCK -->
+    <footer class="bg-charcoal border-t border-charcoal-border pt-16 pb-12 px-6 lg:px-16 text-xs text-gray-400 font-light tracking-wide">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            
+            <!-- Brand Column -->
+            <div class="flex flex-col gap-4">
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl tracking-widest uppercase font-medium text-white">DELUXE</span>
+                    <span class="text-[9px] tracking-super text-gold font-light uppercase mt-[-4px]">PROPERTIES</span>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed mt-2">
+                    Actively providing elite, ultra-secure real estate and sovereign wealth alignment portfolios since inception.
+                </p>
+            </div>
+
+            <!-- Address and Call Column -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-white text-[10px] tracking-super uppercase mb-2">Central Bureau</h4>
+                <p class="flex items-start gap-2">
+                    <i class="fa-solid fa-map-marker-alt text-gold mt-1"></i>
+                    <span>Bole Atlas Platinum Plaza<br>6th Floor Office Suite</span>
+                </p>
+                <p class="flex items-center gap-2 mt-2">
+                    <i class="fa-solid fa-phone text-gold"></i>
+                    <span>0948777771 / 0948777772</span>
+                </p>
+            </div>
+
+            <!-- Portfolio Navigation -->
+            <div class="flex flex-col gap-2">
+                <h4 class="text-white text-[10px] tracking-super uppercase mb-2">Portfolios</h4>
+                <a href="#portfolio" class="hover:text-gold transition-colors">Stone & Architectural (image_48c76e.jpg)</a>
+                <a href="#portfolio" class="hover:text-gold transition-colors">Symmetrical Pavilions (image_48c7cb.jpg)</a>
+                <a href="#portfolio" class="hover:text-gold transition-colors">Geometric Glass (image_48c806.jpg)</a>
+                <a href="#portfolio" class="hover:text-gold transition-colors">Exclusive Off-Market Collections</a>
+            </div>
+
+            <!-- Newsletter pre-qualify action -->
+            <div class="flex flex-col gap-3">
+                <h4 class="text-white text-[10px] tracking-super uppercase mb-2">VIP Circular</h4>
+                <p class="text-xs text-gray-500 mb-2">Receive exclusive access keys to future off-market luxury listings.</p>
+                <div class="flex border border-charcoal-border">
+                    <input type="email" placeholder="Advisor Contact Email" class="bg-charcoal-light text-white p-2.5 text-xs focus:outline-none w-full border-none">
+                    <button onclick="subscribeCircular()" class="bg-gold hover:bg-gold-dark text-charcoal px-4"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sticky Bottom Bar -->
+        <div class="border-t border-charcoal-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-600 text-[10px] tracking-widest uppercase">
+            <span>&copy; 2026 Deluxe Properties. Private & Confidential. All Rights Reserved.</span>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold transition-colors">NDA Terms</a>
+                <span>|</span>
+                <a href="#" class="hover:text-gold transition-colors">Anti-Money Laundering protocol</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLLING FLOATING STICKY CONVERSION BAR -->
+    <div id="sticky-conversion-bar" class="fixed bottom-0 left-0 right-0 glass-panel border-t border-charcoal-border py-4 px-6 flex justify-between items-center z-30 transform translate-y-full transition-transform duration-500 shadow-2xl">
+        <div class="hidden md:flex items-center gap-4">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span class="text-xs tracking-wider font-light text-gray-300">Interested in elite residency investments? Reach an executive advisor instantly.</span>
+        </div>
+        <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+            <div class="flex gap-4">
+                <a href="tel:0948777771" class="text-gold text-xs font-semibold tracking-wider flex items-center gap-1.5 hover:text-white transition-colors">
+                    <i class="fa-solid fa-phone"></i> 0948777771
+                </a>
+                <span class="text-charcoal-border">|</span>
+                <a href="tel:0948777772" class="text-gold text-xs font-semibold tracking-wider flex items-center gap-1.5 hover:text-white transition-colors">
+                    0948777772
+                </a>
+            </div>
+            <button onclick="toggleConcierge()" class="bg-gold hover:bg-gold-dark text-charcoal text-[10px] tracking-super uppercase font-bold px-5 py-2.5 rounded-none transition-all duration-300">
+                Unlock Portfolios
+            </button>
+        </div>
+    </div>
+
+    <!-- VIP CONFIRMATION AND EDITORIAL MODALS -->
+    <div id="vip-modal" class="fixed inset-0 bg-charcoal/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-lg p-8 relative flex flex-col gap-6 animate-subtle border-gold/20">
+            <button onclick="closeVIPModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gold transition-colors">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+            <div class="text-center flex flex-col items-center gap-3">
+                <i class="fa-solid fa-envelope-open-text text-gold text-4xl mb-2"></i>
+                <h3 class="font-serif text-3xl tracking-wide text-white" id="modal-title">VIP Concierge Action</h3>
+                <div class="w-8 h-[1px] bg-gold my-2"></div>
+                <p class="text-xs text-gray-400 font-light leading-relaxed tracking-wider" id="modal-desc">
+                    Your luxury advisory request is highly valued. Complete the contact credentials and a dedicated private asset director will connect within 15 minutes.
+                </p>
+            </div>
+            <form onsubmit="submitVIPForm(event)" class="flex flex-col gap-4 text-xs">
+                <input type="text" placeholder="Full Legal Representative Name" required class="bg-charcoal border border-charcoal-border focus:border-gold focus:outline-none p-3 text-white">
+                <input type="email" placeholder="Confidential Email Address" required class="bg-charcoal border border-charcoal-border focus:border-gold focus:outline-none p-3 text-white">
+                <input type="tel" placeholder="Primary Secure Contact Number" required class="bg-charcoal border border-charcoal-border focus:border-gold focus:outline-none p-3 text-white">
+                <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-charcoal font-bold tracking-super text-[10px] uppercase py-3.5 mt-2 transition-all duration-300">
+                    Submit Credentials & Book Viewing
+                </button>
+            </form>
+            <div class="text-center text-[9px] text-gray-500 uppercase tracking-widest">
+                <i class="fa-solid fa-lock text-gold mr-1"></i> Under severe non-disclosure standards.
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Toggle mobile nav menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // Handle Quick Search Submission
+        function submitQuickSearch(event) {
+            event.preventDefault();
+            const input = document.getElementById('heroSearchInput').value;
+            if (!input) return;
+            
+            // Connect to AI chatbot to simulate smart lifestyle processing
+            toggleConcierge();
+            setTimeout(() => {
+                sendQuickMessage(`Search for properties matching: "${input}"`);
+            }, 500);
+        }
+
+        // Subscribe VIP circular
+        function subscribeCircular() {
+            showVIPModal('VIP Circular Subscription', 'Enter your encrypted contact below to subscribe to the Deluxe Properties private collection updates.');
+        }
+
+        // Request Viewing CTA
+        function requestViewing(propertyName) {
+            showVIPModal(`Schedule: ${propertyName}`, `Let our advisors guide you through a discreet structural analysis of ${propertyName}. Provide your secure contact and a limousine route will be offered.`);
+        }
+
+        // Open Enclave Guide
+        function openEnclaveGuide(enclaveName) {
+            showVIPModal(`${enclaveName} Local Guide`, `Enter your security credentials to unlock our complete hyper-local guide featuring off-market diplomatic and commercial resources within the ${enclaveName} sector.`);
+        }
+
+        // Open Property Quick View Tour
+        function openPropertyQuickView(propertyId) {
+            showVIPModal(`The Atlas Crown Tour`, `Request private access to high-definition spatial recordings, architectural elevations, and dynamic rendering layers of The Atlas Crown Tower.`);
+        }
+
+        // Show VIP Modal with custom texts
+        function showVIPModal(title, description) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = description;
+            const modal = document.getElementById('vip-modal');
+            modal.classList.remove('hidden');
+        }
+
+        // Close VIP Modal
+        function closeVIPModal() {
+            document.getElementById('vip-modal').classList.add('hidden');
+        }
+
+        // Handle VIP Credentials submission
+        function submitVIPForm(event) {
+            event.preventDefault();
+            closeVIPModal();
+            
+            // Show custom elegant alert notification block inside page rather than standard alert
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-6 right-6 glass-panel border-gold bg-charcoal-light p-6 z-50 text-xs shadow-2xl animate-subtle text-white font-serif max-w-sm border';
+            notification.innerHTML = `
+                <div class="flex items-start gap-4">
+                    <i class="fa-solid fa-circle-check text-gold text-2xl"></i>
+                    <div>
+                        <h4 class="font-bold uppercase tracking-wider text-gold">Access Code Sent</h4>
+                        <p class="text-xs text-gray-300 font-light mt-1 font-sans">A senior partner has verified your credentials and will connect securely inside 15 minutes.</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 6000);
+        }
+
+        // Chatbot logic variables
+        const botResponses = {
+            "tour": "Understood. Our executive advisory desk is located at **Bole Atlas Platinum Plaza, 6th Floor**. Let us request VIP credentials to schedule a customized premium private limousine escort. Would you like us to call your contact?",
+            "diplomatic": "Deluxe Properties has configured several elite residences optimized for diplomatic missions with advanced architectural perimeters, compound separation, security check gates, and proximity to embassies. Would you prefer a customized PDF review?",
+            "location": "Our physical central offices are based on the **6th floor of Platinum Plaza, Bole Atlas**. Our advisory suite features state-of-the-art layout visualization and is open to walk-ins for high-profile clients from 9 AM to 6 PM. We also take 24/7 calls via **0948777771** or **0948777772**.",
+            "search": "Analyzing custom request parameters. Our portfolio matches 3 magnificent off-market structures matching your query. Would you like to consult directly with our chief curator on this securely?"
+        };
+
+        function toggleConcierge() {
+            // Scroll to the chat section to engage user visually
+            const targetSection = document.getElementById('concierge');
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Highlight chat area with gold ring briefly
+            const container = document.querySelector('#concierge .glass-panel');
+            container.classList.add('ring-1', 'ring-gold');
+            setTimeout(() => {
+                container.classList.remove('ring-1', 'ring-gold');
+            }, 2500);
+        }
+
+        function handleChatSubmit(event) {
+            if (event.key === 'Enter') {
+                sendUserMessage();
+            }
+        }
+
+        function sendUserMessage() {
+            const input = document.getElementById('chat-user-input');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+            
+            appendChatMessage(messageText, 'user');
+            input.value = '';
+
+            // Simulate natural premium delay
+            setTimeout(() => {
+                simulateBotResponse(messageText);
+            }, 1000);
+        }
+
+        function sendQuickMessage(text) {
+            appendChatMessage(text, 'user');
+            setTimeout(() => {
+                simulateBotResponse(text);
+            }, 1000);
+        }
+
+        function appendChatMessage(text, sender) {
+            const container = document.getElementById('chat-messages-container');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = 'flex gap-3 items-start max-w-[85%] self-end flex-row-reverse';
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-charcoal-lighter border border-charcoal-border flex items-center justify-center text-gray-400 text-[10px]">VIP</div>
+                    <div class="bg-gold text-charcoal p-3.5 leading-relaxed rounded-none text-right font-medium">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                messageDiv.className = 'flex gap-3 items-start max-w-[85%] self-start';
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center text-gold border border-gold/30 text-[10px]">DP</div>
+                    <div class="bg-charcoal-lighter p-3.5 border border-charcoal-border text-gray-300 leading-relaxed rounded-none">
+                        ${text}
+                    </div>
+                `;
+            }
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function simulateBotResponse(userMessage) {
+            const text = userMessage.toLowerCase();
+            let reply = "Your premium request has been securely stored in our vault database. A private Deluxe partner from our **Bole Atlas Platinum Plaza 6th floor office** is checking availability matching these parameters. Please leave your direct details or call us at **0948777771** to speed up dispatch.";
+
+            if (text.includes('tour') || text.includes('schedule') || text.includes('book')) {
+                reply = botResponses.tour;
+            } else if (text.includes('diplomatic') || text.includes('enclave') || text.includes('embassy')) {
+                reply = botResponses.diplomatic;
+            } else if (text.includes('office') || text.includes('location') || text.includes('plaza') || text.includes('address')) {
+                reply = botResponses.location;
+            } else if (text.includes('search') || text.includes('explore') || text.includes('find') || text.includes('penthouse') || text.includes('pool')) {
+                reply = botResponses.search;
+            }
+
+            appendChatMessage(reply, 'bot');
+        }
+
+        // Show floating sticky bar when scrolling past the hero section
+        window.addEventListener('scroll', () => {
+            const heroHeight = document.getElementById('hero').offsetHeight;
+            const stickyBar = document.getElementById('sticky-conversion-bar');
+            
+            if (window.scrollY > heroHeight - 100) {
+                stickyBar.classList.remove('translate-y-full');
+            } else {
+                stickyBar.classList.add('translate-y-full');
+            }
+        });
+
+        // THREE.JS IMMERSIVE Architectural 3D Scene Initialization
+        let scene, camera, renderer, villaGroup, lightPoint;
+        
+        function init3DScene() {
+            const container = document.getElementById('threejs-canvas-container');
+            if (!container) return;
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            // Initialize Scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0d0d0d, 0.05);
+
+            // Initialize Camera with elegant angle
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.set(12, 6, 12);
+            camera.lookAt(0, 0, 0);
+
+            // Initialize WebGL Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            container.appendChild(renderer.domElement);
+
+            // Create Procedural Minimalist Architectural Villa Model
+            villaGroup = new THREE.Group();
+            scene.add(villaGroup);
+
+            // Materials Palette (Concrete, Metallic Gold, Glass, Ocean Pool Water)
+            const concreteMaterial = new THREE.MeshStandardMaterial({
+                color: 0x333333,
+                roughness: 0.8,
+                metalness: 0.1
+            });
+            const structureWhiteMaterial = new THREE.MeshStandardMaterial({
+                color: 0xcccccc,
+                roughness: 0.4,
+                metalness: 0.1
+            });
+            const goldMetalMaterial = new THREE.MeshStandardMaterial({
+                color: 0xC5A880,
+                roughness: 0.2,
+                metalness: 0.85
+            });
+            const glassMaterial = new THREE.MeshPhysicalMaterial({
+                color: 0x88bbcc,
+                transparent: true,
+                opacity: 0.35,
+                roughness: 0.1,
+                transmission: 0.9,
+                thickness: 0.5
+            });
+            const poolMaterial = new THREE.MeshStandardMaterial({
+                color: 0x00aaff,
+                roughness: 0.1,
+                metalness: 0.8,
+                emissive: 0x002244
+            });
+
+            // Villa Base Platform
+            const baseGeo = new THREE.BoxGeometry(10, 0.4, 8);
+            const baseMesh = new THREE.Mesh(baseGeo, concreteMaterial);
+            baseMesh.position.y = -0.2;
+            baseMesh.receiveShadow = true;
+            villaGroup.add(baseMesh);
+
+            // Living Space Cantilever Slabs (Floor and Roof)
+            const floorGeo = new THREE.BoxGeometry(6, 0.15, 5);
+            const groundFloor = new THREE.Mesh(floorGeo, structureWhiteMaterial);
+            groundFloor.position.set(-1, 0.1, 0);
+            groundFloor.castShadow = true;
+            groundFloor.receiveShadow = true;
+            villaGroup.add(groundFloor);
+
+            const roofGeo = new THREE.BoxGeometry(6.5, 0.15, 5.5);
+            const firstRoof = new THREE.Mesh(roofGeo, structureWhiteMaterial);
+            firstRoof.position.set(-0.8, 2.2, 0);
+            firstRoof.castShadow = true;
+            villaGroup.add(firstRoof);
+
+            const penthouseRoof = new THREE.Mesh(roofGeo, structureWhiteMaterial);
+            penthouseRoof.position.set(-2, 3.8, -0.5);
+            penthouseRoof.castShadow = true;
+            villaGroup.add(penthouseRoof);
+
+            // Minimalist Slender Pillars (Deluxe brushed brass)
+            const pillarGeo = new THREE.CylinderGeometry(0.06, 0.06, 2.1, 12);
+            for (let i = 0; i < 4; i++) {
+                const pillar = new THREE.Mesh(pillarGeo, goldMetalMaterial);
+                pillar.castShadow = true;
+                if (i === 0) pillar.position.set(1.8, 1.1, 2.2);
+                if (i === 1) pillar.position.set(1.8, 1.1, -2.2);
+                if (i === 2) pillar.position.set(-3.8, 1.1, 2.2);
+                if (i === 3) pillar.position.set(-3.8, 1.1, -2.2);
+                villaGroup.add(pillar);
+            }
+
+            // Panoramic Glass Facades
+            const glassPanelGeo = new THREE.BoxGeometry(4.5, 2.1, 0.05);
+            const frontGlass = new THREE.Mesh(glassPanelGeo, glassMaterial);
+            frontGlass.position.set(-1.2, 1.1, 2.1);
+            villaGroup.add(frontGlass);
+
+            const sideGlassGeo = new THREE.BoxGeometry(0.05, 2.1, 4.2);
+            const sideGlass = new THREE.Mesh(sideGlassGeo, glassMaterial);
+            sideGlass.position.set(1.8, 1.1, 0);
+            villaGroup.add(sideGlass);
+
+            // Luxury Infinity Pool Segment
+            const poolPlaneGeo = new THREE.BoxGeometry(3.2, 0.1, 6.5);
+            const pool = new THREE.Mesh(poolPlaneGeo, poolMaterial);
+            pool.position.set(3, 0.05, 0);
+            villaGroup.add(pool);
+
+            // Elegant light emission inside living pavilion (Warm sunset feel)
+            const interiorLightGeo = new THREE.BoxGeometry(0.2, 0.2, 0.2);
+            const interiorLightMesh = new THREE.Mesh(interiorLightGeo, new THREE.MeshBasicMaterial({ color: 0xffaa44 }));
+            interiorLightMesh.position.set(-1, 1.6, 0);
+            villaGroup.add(interiorLightMesh);
+
+            lightPoint = new THREE.PointLight(0xffaa44, 2, 8);
+            lightPoint.position.set(-1, 1.6, 0);
+            lightPoint.castShadow = true;
+            villaGroup.add(lightPoint);
+
+            // Ambient Scene Lighting setup
+            const ambientLight = new THREE.AmbientLight(0x16161a, 1.5);
+            scene.add(ambientLight);
+
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0x111122, 0.5);
+            hemiLight.position.set(0, 20, 0);
+            scene.add(hemiLight);
+
+            const sunsetLight = new THREE.DirectionalLight(0xC5A880, 2.5);
+            sunsetLight.position.set(-15, 8, -5);
+            sunsetLight.castShadow = true;
+            sunsetLight.shadow.mapSize.width = 1024;
+            sunsetLight.shadow.mapSize.height = 1024;
+            scene.add(sunsetLight);
+
+            // Floating warm gold dust particles to symbolize ultra-luxury prestige
+            const particlesGeo = new THREE.BufferGeometry();
+            const particlesCount = 200;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 20;
+            }
+
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.04,
+                color: 0xC5A880,
+                transparent: true,
+                opacity: 0.7
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeo, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Event Listeners for beautiful interactivity
+            window.addEventListener('resize', onWindowResize);
+            container.addEventListener('mousemove', onMouseMove);
+            
+            // Mouse Drag Control Parameters for rotation mechanics
+            let isDragging = false;
+            let prevMouseX = 0;
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                prevMouseX = e.clientX;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    const deltaX = e.clientX - prevMouseX;
+                    villaGroup.rotation.y += deltaX * 0.007;
+                    prevMouseX = e.clientX;
+                }
+            });
+
+            // Start Render Frame Cycle
+            animate();
+        }
+
+        // Handle Responsive Canvas Resizing
+        function onWindowResize() {
+            const container = document.getElementById('threejs-canvas-container');
+            if (!container) return;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+        }
+
+        // Fine Parallax response to subtle mouse movements
+        let targetRotationY = 0;
+        let targetRotationX = 0;
+
+        function onMouseMove(event) {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            const mouseX = (event.clientX / width) - 0.5;
+            const mouseY = (event.clientY / height) - 0.5;
+
+            targetRotationY = mouseX * 0.4;
+            targetRotationX = mouseY * 0.2;
+        }
+
+        // Elegant Rendering Loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Smooth interpolation (lerp) towards target values
+            villaGroup.rotation.y += (targetRotationY - villaGroup.rotation.y) * 0.05;
+            
+            // Subtle floating swimming pool wave animation & glowing cycle
+            const time = Date.now() * 0.0015;
+            lightPoint.intensity = 2 + Math.sin(time) * 0.5;
+
+            renderer.render(scene, camera);
+        }
+
+        // Initialize immersive workspace assets
+        window.onload = function() {
+            init3DScene();
+        }
+    </script>
+</body>
+</html>
